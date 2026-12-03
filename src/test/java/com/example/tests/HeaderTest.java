@@ -37,7 +37,7 @@ public class HeaderTest extends BaseTest {
         open("/oups");
 
         FindOwnersPage page = header.clickOwnersPageButton();
-        Assert.assertEquals(getCurrentUrl(), getBaseUrl() + page.getPath());
+        Assert.assertEquals(getCurrentUrl(), getBaseUrl() + FindOwnersPage.PATH);
     }
 
     @Test(description = "Переход на страницу ветеринаров по кнопке из Хедера",
@@ -47,7 +47,7 @@ public class HeaderTest extends BaseTest {
         open("/oups");
 
         VetsPage page = header.clickVetsPageButton();
-        Assert.assertEquals(getCurrentUrl(), getBaseUrl() + page.getPath());
+        Assert.assertEquals(getCurrentUrl(), getBaseUrl() + VetsPage.PATH);
     }
 
     @Test(description = "Переход на страницу ошибки по кнопке из Хедера",

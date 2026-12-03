@@ -1,11 +1,15 @@
 package com.example.tests;
 
 import com.example.pages.ErrorPage;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Owner;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import static com.codeborne.selenide.Selenide.open;
 
+@Epic("Страница ошибки")
+@Owner("vrybalko")
 public class ErrorPageTest extends BaseTest {
 
     private static final String HEADLINE = "Something happened...";

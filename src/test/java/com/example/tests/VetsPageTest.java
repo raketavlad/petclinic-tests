@@ -1,5 +1,6 @@
 package com.example.tests;
 
+import com.example.constants.ColorConstants;
 import com.example.models.Veterinarian;
 import com.example.pages.VetsPage;
 import org.testng.Assert;
@@ -13,15 +14,12 @@ import static com.codeborne.selenide.Selenide.open;
 public class VetsPageTest extends BaseTest {
 
     private static final String HEADLINE = "Veterinarians";
-    private static final String ACTIVE_BUTTON_COLOR = "#0d6efd";
-    private static final String HOVER_BUTTON_COLOR = "#0a58ca";
-
 
     @Test(description = "Проверка общего количества страниц",
             groups = "smoke")
     public void checkCountPages() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         Assert.assertEquals(page.getLastPageNumber(), vetRepository.getPagesCount());
     }
@@ -30,10 +28,11 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkFirstPage() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         int pageNumberFromPagination = page.getCurrentPageNumber();
         int pageNumberFromUrl = page.getCurrentPageNumberFromUrl();
+
         Assert.assertEquals(pageNumberFromUrl, pageNumberFromPagination);
 
         Assert.assertEquals(pageNumberFromUrl, 1);
@@ -46,7 +45,7 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkLastPage() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         if (vetRepository.getPagesCount() <= 1) {
             throw new SkipException("Одна страница — проверять нечего");
@@ -68,7 +67,7 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkOtherPages() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         int totalPagesCount = vetRepository.getPagesCount();
         if (totalPagesCount <= 2) {
@@ -88,7 +87,7 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkTransitionToPage() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         int middlePage = Math.max(2, vetRepository.getPagesCount() / 2);
         page.goToPage(middlePage);
@@ -99,7 +98,7 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkTransitionToNextPage() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         if (!page.hasNextPage()) {
             throw new SkipException("Для текущей страницы (" + page.getCurrentPageNumber() + ") отсутствует следующая");
@@ -113,7 +112,7 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkTransitionToPreviousPage() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         if (vetRepository.getPagesCount() <= 1) {
             throw new SkipException("Одна страница — проверять нечего");
@@ -121,7 +120,7 @@ public class VetsPageTest extends BaseTest {
 
         page.goToLastPage();
         if (!page.hasPreviousPage()) {
-            throw new SkipException("Для текущей страницы (" + page.getCurrentPageNumber() + ") отсутствует следующая");
+            throw new SkipException("Для текущей страницы (" + page.getCurrentPageNumber() + ") отсутствует предыдущая");
         }
         int expectedPageNumber = page.getCurrentPageNumber() - 1;
         page.goToPreviousPage();
@@ -132,7 +131,7 @@ public class VetsPageTest extends BaseTest {
             groups = "smoke")
     public void checkTransitionToFirstPage() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         if (vetRepository.getPagesCount() <= 1) {
             throw new SkipException("Одна страница — проверять нечего");
@@ -147,27 +146,32 @@ public class VetsPageTest extends BaseTest {
             groups = "regress")
     public void checkPageButtonsColor() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         if (page.getLastPageNumber() < 2) {
             throw new SkipException("Для vets всего одна страница, проверять нечего!");
         }
-        Assert.assertEquals(page.getPageButtonColor(page.getCurrentPageNumber() + 1), ACTIVE_BUTTON_COLOR);
-        Assert.assertEquals(page.getNextPageButtonColor(), ACTIVE_BUTTON_COLOR);
-        Assert.assertEquals(page.getLastPageButtonColor(), ACTIVE_BUTTON_COLOR);
+        if (page.hasNextPage()) {
+            Assert.assertEquals(page.getPageButtonColor(page.getCurrentPageNumber() + 1),
+                    ColorConstants.ACTIVE_BUTTON_COLOR);
+        }
+
+        Assert.assertEquals(page.getNextPageButtonColor(), ColorConstants.ACTIVE_BUTTON_COLOR);
+        Assert.assertEquals(page.getLastPageButtonColor(), ColorConstants.ACTIVE_BUTTON_COLOR);
 
         page.goToNextPage();
 
-        Assert.assertEquals(page.getPageButtonColor(page.getCurrentPageNumber() - 1), ACTIVE_BUTTON_COLOR);
-        Assert.assertEquals(page.getPreviousPageButtonColor(), ACTIVE_BUTTON_COLOR);
-        Assert.assertEquals(page.getFirstPageButtonColor(), ACTIVE_BUTTON_COLOR);
+        Assert.assertEquals(page.getPageButtonColor(page.getCurrentPageNumber() - 1),
+                ColorConstants.ACTIVE_BUTTON_COLOR);
+        Assert.assertEquals(page.getPreviousPageButtonColor(), ColorConstants.ACTIVE_BUTTON_COLOR);
+        Assert.assertEquals(page.getFirstPageButtonColor(), ColorConstants.ACTIVE_BUTTON_COLOR);
     }
 
     @Test(description = "Проверка активного цвета кнопок перехода по страницам ПРИ ХОВЕРЕ",
             groups = "regress")
     public void checkPageButtonsColorWithHover() {
         VetsPage page = new VetsPage();
-        open("/vets.html");
+        open(VetsPage.PATH);
 
         if (page.getLastPageNumber() < 2) {
             throw new SkipException("Для vets всего одна страница, проверять нечего!");
@@ -175,21 +179,21 @@ public class VetsPageTest extends BaseTest {
 
         int nextPageNumber = page.getCurrentPageNumber() + 1;
         Assert.assertEquals(page.hoverToPageNumberButton(nextPageNumber).getPageButtonColor(nextPageNumber),
-                HOVER_BUTTON_COLOR);
+                ColorConstants.HOVER_BUTTON_COLOR);
         Assert.assertEquals(page.hoverToNextPageButton().getNextPageButtonColor(),
-                HOVER_BUTTON_COLOR);
+                ColorConstants.HOVER_BUTTON_COLOR);
         Assert.assertEquals(page.hoverToLastPageButton().getLastPageButtonColor(),
-                HOVER_BUTTON_COLOR);
+                ColorConstants.HOVER_BUTTON_COLOR);
 
         page.goToNextPage();
 
         int previousPageNumber = page.getCurrentPageNumber() - 1;
         Assert.assertEquals(page.hoverToPageNumberButton(previousPageNumber).getPageButtonColor(previousPageNumber),
-                HOVER_BUTTON_COLOR);
+                ColorConstants.HOVER_BUTTON_COLOR);
         Assert.assertEquals(page.hoverToPreviousPageButton().getPreviousPageButtonColor(),
-                HOVER_BUTTON_COLOR);
+                ColorConstants.HOVER_BUTTON_COLOR);
         Assert.assertEquals(page.hoverToFirstPageButton().getFirstPageButtonColor(),
-                HOVER_BUTTON_COLOR);
+                ColorConstants.HOVER_BUTTON_COLOR);
     }
 
     private void verifyPageContent(VetsPage page, int pageNumber) {

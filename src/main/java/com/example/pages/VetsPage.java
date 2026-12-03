@@ -1,34 +1,20 @@
 package com.example.pages;
 
 import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.WebDriverRunner;
+import com.example.components.Pagination;
+import com.example.utils.UrlUtils;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-import static com.codeborne.selenide.Condition.clickable;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$x;
 
 public class VetsPage extends BasePage {
 
-    private static final String PATH = "/vets.html";
+    private final Pagination pagination = new Pagination();
+
+    public static final String PATH = "/vets.html";
 
     private final SelenideElement headline = $("h2");
     private final SelenideElement table = $("#vets");
-
-    private final String pageButton = "//div/span/a[text()='%d']";
-    private final SelenideElement firstPageButton = $("[title='First']");
-    private final SelenideElement previousPageButton = $("[title='Previous']");
-    private final SelenideElement nextPageButton = $("[title='Next']");
-    private final SelenideElement lastPageButton = $("[title='Last']");
-    private final SelenideElement currentPageNumber = $("div span span");
-    private final SelenideElement lastPageNumber = $x("//div/span[contains(text(), ']')]/preceding-sibling::span[1]");
-
-    public String getPath() {
-        return PATH;
-    }
 
     public String getHeadlineText() {
         return headline.shouldBe(visible).getText();
@@ -51,100 +37,93 @@ public class VetsPage extends BasePage {
     }
 
     public boolean hasNextPage() {
-        return getHexColor(nextPageButton, "color").equals("#0d6efd");
+        return pagination.hasNextPage();
     }
 
     public boolean hasPreviousPage() {
-        return getHexColor(previousPageButton, "color").equals("#0d6efd");
+        return pagination.hasPreviousPage();
     }
 
     public VetsPage goToNextPage() {
-        nextPageButton.shouldBe(clickable).click();
+        pagination.clickNextPageButton();
         return this;
     }
 
     public VetsPage goToPreviousPage() {
-        previousPageButton.shouldBe(clickable).click();
+        pagination.clickPreviousPageButton();
         return this;
     }
 
     public VetsPage goToLastPage() {
-        lastPageButton.shouldBe(clickable).click();
+        pagination.clickLastPageButton();
         return this;
     }
 
     public VetsPage goToFirstPage() {
-        firstPageButton.shouldBe(clickable).click();
+        pagination.clickFirstPageButton();
         return this;
     }
 
     public VetsPage goToPage(int pageNumber) {
-        $x(String.format(pageButton, pageNumber)).shouldBe(clickable).click();
+        pagination.clickPageButton(pageNumber);
         return this;
     }
 
     public int getCurrentPageNumber() {
-        return Integer.parseInt(currentPageNumber.shouldBe(visible).getText());
+        return pagination.getCurrentPageNumber();
     }
 
     public int getCurrentPageNumberFromUrl() {
-        String currentUrl = WebDriverRunner.url();
-        Pattern pattern = Pattern.compile("[?&]page=([^&#]*)");
-        Matcher matcher = pattern.matcher(currentUrl);
-        String value = matcher.find() ? matcher.group(1) : null;
-        if (value == null) {
-            return 1;
-        } else {
-            return Integer.parseInt(value);
-        }
+        return UrlUtils.getCurrentPageNumberFromUrl();
     }
 
     public int getLastPageNumber() {
-        return Integer.parseInt(lastPageNumber.shouldBe(visible).getText());
+        return pagination.getLastPageNumber();
     }
 
+    // Тут чисто UI
     public String getPageButtonColor(int pageNumber) {
-        return getHexColor($x(String.format(pageButton, pageNumber)), "color");
+        return pagination.getPageButtonColor(pageNumber);
     }
 
     public String getNextPageButtonColor() {
-        return getHexColor(nextPageButton, "color");
+        return pagination.getNextPageButtonColor();
     }
 
     public String getPreviousPageButtonColor() {
-        return getHexColor(previousPageButton, "color");
+        return pagination.getPreviousPageButtonColor();
     }
 
     public String getFirstPageButtonColor() {
-        return getHexColor(firstPageButton, "color");
+        return pagination.getFirstPageButtonColor();
     }
 
     public String getLastPageButtonColor() {
-        return getHexColor(lastPageButton, "color");
+        return pagination.getLastPageButtonColor();
     }
 
     public VetsPage hoverToPageNumberButton(int pageNumber) {
-        $x(String.format(pageButton, pageNumber)).shouldBe(visible).hover();
+        pagination.hoverToPageNumberButton(pageNumber);
         return this;
     }
 
     public VetsPage hoverToNextPageButton() {
-        nextPageButton.shouldBe(visible).hover();
+        pagination.hoverToNextPageButton();
         return this;
     }
 
     public VetsPage hoverToPreviousPageButton() {
-        previousPageButton.shouldBe(visible).hover();
+        pagination.hoverToPreviousPageButton();
         return this;
     }
 
     public VetsPage hoverToFirstPageButton() {
-        firstPageButton.shouldBe(visible).hover();
+        pagination.hoverToFirstPageButton();
         return this;
     }
 
     public VetsPage hoverToLastPageButton() {
-        lastPageButton.shouldBe(visible).hover();
+        pagination.hoverToLastPageButton();
         return this;
     }
 }
