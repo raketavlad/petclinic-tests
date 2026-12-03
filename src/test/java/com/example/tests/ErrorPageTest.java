@@ -20,7 +20,7 @@ public class ErrorPageTest extends BaseTest {
             groups = "regress")
     public void checkHeadline() {
         ErrorPage page = new ErrorPage();
-        open(page.getPath());
+        open(ErrorPage.PATH);
 
         Assert.assertEquals(page.getHeadline(), HEADLINE);
     }
@@ -29,7 +29,7 @@ public class ErrorPageTest extends BaseTest {
             groups = "regress")
     public void checkText() {
         ErrorPage page = new ErrorPage();
-        open(page.getPath());
+        open(ErrorPage.PATH);
 
         Assert.assertEquals(page.getText(), TEXT);
     }
@@ -38,7 +38,7 @@ public class ErrorPageTest extends BaseTest {
             groups = "regress")
     public void checkImage() {
         ErrorPage page = new ErrorPage();
-        open(page.getPath());
+        open(ErrorPage.PATH);
 
         Assert.assertEquals(page.getImageUrl(), getBaseUrl() + IMAGE_URL);
     }

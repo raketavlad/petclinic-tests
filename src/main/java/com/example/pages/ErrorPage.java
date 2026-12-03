@@ -7,15 +7,11 @@ import static com.codeborne.selenide.Selenide.$;
 
 public class ErrorPage extends BasePage {
 
-    private static final String PATH = "/oups";
+    public static final String PATH = "/oups";
 
     private final SelenideElement headline = $("h2");
     private final SelenideElement text = $("p > span");
     private final SelenideElement image = $("div.xd-container > img");
-
-    public String getPath() {
-        return PATH;
-    }
 
     public String getHeadline() {
         return headline.shouldBe(visible).getText();

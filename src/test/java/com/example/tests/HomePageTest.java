@@ -15,7 +15,7 @@ public class HomePageTest extends BaseTest {
             groups = "regress")
     public void checkHeadline() {
         HomePage page = new HomePage();
-        open(page.getPath());
+        open(HomePage.PATH);
 
         Assert.assertEquals(page.getHeadline(), HEADLINE);
     }
@@ -24,7 +24,7 @@ public class HomePageTest extends BaseTest {
             groups = "regress")
     public void checkImage() {
         HomePage page = new HomePage();
-        open(page.getPath());
+        open(HomePage.PATH);
 
         Assert.assertEquals(page.getImageUrl(), getBaseUrl() + IMAGE_URL);
     }
